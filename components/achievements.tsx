@@ -3,18 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Award, ArrowUpRight } from "lucide-react";
-
-function CardWrapper({ project, children }: { project?: string; children: React.ReactNode }) {
-  if (project) {
-    return (
-      <Link href={`/projects/${project}`} className="group cursor-pointer h-full block">
-        {children}
-      </Link>
-    );
-  }
-  return <div className="group h-full">{children}</div>;
-}
+import { Award, ArrowUpRight, X } from "lucide-react";
 
 const achievementsData: {
   id: number;
@@ -103,6 +92,8 @@ function AchievementImage({
 }
 
 export default function Achievements() {
+  const [preview, setPreview] = useState<(typeof achievementsData)[number] | null>(null);
+
   return (
     <section className="bg-card">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32">
@@ -134,13 +125,14 @@ export default function Achievements() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}>
-                <CardWrapper project={achievement.project}>
+                <div className="group h-full">
                   <div className="bg-background rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 h-full flex flex-col">
                     {/* Image Container */}
-                    <motion.div
-                      className="relative overflow-hidden aspect-[4/3] bg-secondary"
-                      whileHover={{ scale: 1.02 }}
-                      transition={{ duration: 0.3 }}>
+                    <button
+                      type="button"
+                      onClick={() => setPreview(achievement)}
+                      aria-label={`View ${achievement.title} photo`}
+                      className="relative overflow-hidden aspect-[4/3] bg-secondary cursor-zoom-in block w-full">
                       <AchievementImage
                         src={achievement.image || "/default.webp"}
                         alt={achievement.title}
@@ -148,17 +140,19 @@ export default function Achievements() {
                       />
                       {/* Overlay gradient */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    </motion.div>
+                    </button>
 
                     {/* Content */}
                     <div className="p-5 flex-1 flex flex-col">
-                      <h3 className="font-semibold text-base mb-3 group-hover:text-accent transition-colors">
+                      <h3 className="font-semibold text-base mb-3">
                         {achievement.title}
                       </h3>
                       {achievement.project && (
-                        <p className="text-xs text-muted-foreground mb-3 -mt-1 inline-flex items-center gap-1 group-hover:text-accent transition-colors">
+                        <Link
+                          href={`/projects/${achievement.project}`}
+                          className="text-xs text-muted-foreground mb-3 -mt-1 inline-flex items-center gap-1 hover:text-accent transition-colors w-fit">
                           View project <ArrowUpRight className="w-3 h-3" />
-                        </p>
+                        </Link>
                       )}
 
                       {/* Badges */}
@@ -173,12 +167,32 @@ export default function Achievements() {
                       </div>
                     </div>
                   </div>
-                </CardWrapper>
+                </div>
               </motion.div>
             ))}
           </div>
         </div>
       </div>
+
+      {preview && (
+        <div
+          className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4"
+          onClick={() => setPreview(null)}>
+          <button
+            className="absolute top-4 right-4 p-2 text-white/80 hover:text-white"
+            onClick={() => setPreview(null)}
+            aria-label="Close">
+            <X className="w-7 h-7" />
+          </button>
+          <img
+            src={preview.image}
+            alt={preview.title}
+            className="max-h-[85vh] max-w-[92vw] object-contain rounded-lg"
+            onClick={(e) => e.stopPropagation()}
+          />
+          <p className="absolute bottom-4 left-0 right-0 text-center text-sm text-white/80">{preview.title}</p>
+        </div>
+      )}
     </section>
   );
 }

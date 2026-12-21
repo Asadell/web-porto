@@ -25,6 +25,20 @@ const p = (folder: string, files: string[]) => files.map((f) => `/speaking/${fol
 
 const talks: Talk[] = [
   {
+    id: "agentic-ai-webinar",
+    title: "Agentic AI for Entrepreneurs: From Assistants That Answer to Teams That Work",
+    event: "Digital Entrepreneurship Webinar · DTIK PENS",
+    date: "Nov 14, 2026",
+    role: "Speaker",
+    audience: "Open to the public, live on Zoom",
+    coSpeaker: "moderated by Marcel Dwi Astika",
+    description:
+      "Showed solopreneurs and small businesses how AI can move from a chatbot that answers to agents that run daily tasks on their own: the solopreneur trap, beyond-chatbot agents, an orchestrator mindset for delegating work, and the risks of agent washing.",
+    topics: ["Agentic AI", "LLM", "RAG", "Live Demo", "Entrepreneurship"],
+    photos: p("agentic-ai", ["zoom-title.webp", "zoom-agenda.webp", "poster.webp", "certificate.webp"]),
+    cover: "/speaking/agentic-ai/cover.webp",
+  },
+  {
     id: "backend-fundamental",
     title: "Backend Fundamental: From Beginner to Professional",
     event: "Backend Class · Informatics Engineering PENS",
@@ -60,17 +74,18 @@ const talks: Talk[] = [
     photos: p("rima", ["2.webp", "3.webp", "4.webp", "1.webp", "5.webp", "6.webp"]),
     project: "reading-manager-app",
   },
-  {
-    id: "design-thinking",
-    title: "Design Thinking",
-    event: "DYNAMIC HIMIT PENS 2025",
-    date: "2025",
-    role: "Speaker",
-    description:
-      "Introduced the design thinking process, from empathizing with users to prototyping and testing, as a way to turn real problems into product ideas.",
-    topics: ["Design Thinking", "UI/UX", "Ideation"],
-    photos: [],
-  },
+  // Hidden until photos are available.
+  // {
+  //   id: "design-thinking",
+  //   title: "Design Thinking",
+  //   event: "DYNAMIC HIMIT PENS 2025",
+  //   date: "2025",
+  //   role: "Speaker",
+  //   description:
+  //     "Introduced the design thinking process, from empathizing with users to prototyping and testing, as a way to turn real problems into product ideas.",
+  //   topics: ["Design Thinking", "UI/UX", "Ideation"],
+  //   photos: [],
+  // },
   {
     id: "miniclass-backend",
     title: "Unlock the Power of Backend: Easy CRUD APIs for Task Management",
@@ -82,7 +97,7 @@ const talks: Talk[] = [
     description:
       "Mini class on building CRUD APIs for a task management app, part of a team-based program where first-year students build a website and compete as finalists.",
     topics: ["REST API", "CRUD", "Backend"],
-    photos: p("miniclass", ["poster.webp"]),
+    photos: p("miniclass", ["poster.webp", "certificate.webp"]),
     cover: "/speaking/miniclass/cover.webp",
   },
 ];
