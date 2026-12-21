@@ -79,7 +79,7 @@ export const projectsData: Project[] = [
       "Multi-tenant campus food ordering, delivery, and wallet platform with QRIS payments, append-only ledger, and zero-downtime deployments.",
     tags: ["Laravel", "ASP.NET Core", "PostgreSQL", "Redis", "Docker", "Midtrans", "Grafana"],
     image: "/projects/foodlab/cover.webp",
-    gallery: g("foodlab", ["1", "2", "3", "4", "5", "6"]),
+    gallery: g("foodlab", ["1", "2", "3", "4", "5", "6", "7", "8"]),
     slug: "foodlab-campus-delivery",
     category: "Backend & DevOps",
     year: 2026,
