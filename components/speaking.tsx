@@ -34,7 +34,7 @@ const talks: Talk[] = [
     description:
       "Two-day backend class for 5th-semester Informatics students, built from my day-to-day work during my internship. Opened with questions about what backend developers actually do, then live-coded an API so everyone could follow step by step.",
     topics: ["HTTP & API", "Database", "Auth", "Scalability", "Live Coding"],
-    photos: p("backend", ["2.jpg", "1.jpg", "3.jpg", "4.jpg", "5.jpg"]),
+    photos: p("backend", ["2.webp", "1.webp", "3.webp", "4.webp", "5.webp"]),
   },
   {
     id: "git-guest-lecture",
@@ -46,7 +46,7 @@ const talks: Talk[] = [
     description:
       "Asked to fill a guest lecture with about three hours to prepare. We shared our own Git failure stories, answered the questions we had when we first learned Git, and walked through industry-style collaboration with branches and pull requests.",
     topics: ["Git", "Pull Request", "Collaboration"],
-    photos: p("git", ["1.jpg", "2.jpg", "3.jpg", "4.jpg"]),
+    photos: p("git", ["1.webp", "2.webp", "3.webp", "4.webp"]),
   },
   {
     id: "rima-pitch",
@@ -57,7 +57,7 @@ const talks: Talk[] = [
     description:
       "Pitched RiMa on stage: the problems readers face (messy book management, no progress tracking, no one to ask when stuck) and how the app solves them with AI-powered Q&A and semantic search.",
     topics: ["Product Pitch", "Flutter", "AI"],
-    photos: p("rima", ["2.jpg", "3.jpg", "4.jpg", "1.jpg", "5.jpg", "6.jpg"]),
+    photos: p("rima", ["2.webp", "3.webp", "4.webp", "1.webp", "5.webp", "6.webp"]),
     project: "reading-manager-app",
   },
   {
@@ -82,8 +82,8 @@ const talks: Talk[] = [
     description:
       "Mini class on building CRUD APIs for a task management app, part of a team-based program where first-year students build a website and compete as finalists.",
     topics: ["REST API", "CRUD", "Backend"],
-    photos: p("miniclass", ["poster.jpg"]),
-    cover: "/speaking/miniclass/cover.jpg",
+    photos: p("miniclass", ["poster.webp"]),
+    cover: "/speaking/miniclass/cover.webp",
   },
 ];
 
