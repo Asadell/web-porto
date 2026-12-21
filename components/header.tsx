@@ -20,6 +20,9 @@ export default function Header() {
           <Link href="#projects" className="text-sm text-muted-foreground hover:text-foreground transition">
             Projects
           </Link>
+          <Link href="#speaking" className="text-sm text-muted-foreground hover:text-foreground transition">
+            Speaking
+          </Link>
           <Link href="#contact" className="text-sm text-muted-foreground hover:text-foreground transition">
             Contact
           </Link>
@@ -40,6 +43,9 @@ export default function Header() {
             </Link>
             <Link href="#projects" className="block text-sm hover:text-accent transition">
               Projects
+            </Link>
+            <Link href="#speaking" className="block text-sm hover:text-accent transition">
+              Speaking
             </Link>
             <Link href="#contact" className="block text-sm hover:text-accent transition">
               Contact

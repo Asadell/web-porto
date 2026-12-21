@@ -3,13 +3,14 @@
 import { use, useState } from "react"
 import { notFound } from "next/navigation"
 import Link from "next/link"
-import { Globe, Play, Download, Github, ChevronLeft, Check } from "lucide-react"
+import { Globe, Play, Download, Github, ChevronLeft, ChevronRight, Check, Trophy, Users, X } from "lucide-react"
 import { motion } from "framer-motion"
 import { projectsData } from "@/lib/data/projects"
 
 export default function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params)
   const project = projectsData.find((p) => p.slug === slug)
+  const [lightbox, setLightbox] = useState<number | null>(null)
 
   if (!project) {
     notFound()
@@ -29,6 +30,12 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
       ? [{ label: "View Code on GitHub", url: project.repoUrl, icon: Github }]
       : []),
   ]
+
+  const images = (project.gallery?.length ? project.gallery : [project.image || "/default.png"]).filter(
+    (src, i, arr) => arr.indexOf(src) === i && !(src === "/default.png" && arr.length > 1),
+  )
+  const step = (dir: number) =>
+    setLightbox((i) => (i === null ? null : (i + dir + images.length) % images.length))
 
   function ProjectDetailImage({ src, alt, className }: { src: string; alt: string; className: string }) {
     const [imgSrc, setImgSrc] = useState(src)
@@ -69,8 +76,27 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
+            <p className="text-sm text-muted-foreground font-medium uppercase tracking-wide">
+              {project.category} · {project.year}
+            </p>
             <h1 className="text-5xl sm:text-6xl font-bold">{project.title}</h1>
             <p className="text-xl text-muted-foreground">{project.description}</p>
+            {(project.award || project.team) && (
+              <div className="flex flex-wrap gap-3 pt-2">
+                {project.award && (
+                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/20 text-sm font-medium">
+                    <Trophy className="w-4 h-4" />
+                    {project.award}
+                  </span>
+                )}
+                {project.team && (
+                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-secondary-foreground text-sm font-medium">
+                    <Users className="w-4 h-4" />
+                    {project.team}
+                  </span>
+                )}
+              </div>
+            )}
           </motion.div>
 
           <motion.div
@@ -78,11 +104,34 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <ProjectDetailImage
-              src={project.image || "/default.png"}
-              alt={project.title}
-              className="w-full rounded-lg"
-            />
+{images.length === 1 ? (
+              <button onClick={() => setLightbox(0)} className="block w-full cursor-zoom-in">
+                <ProjectDetailImage
+                  src={images[0]}
+                  alt={project.title}
+                  className="w-full max-h-[70vh] object-contain rounded-lg bg-secondary/40"
+                />
+              </button>
+            ) : (
+              <div className="space-y-3">
+                <p className="text-sm text-muted-foreground">{images.length} screenshots · click to enlarge</p>
+                <div className={`grid gap-3 ${images.length === 2 ? "grid-cols-2" : "grid-cols-2 md:grid-cols-3"}`}>
+                  {images.map((src, i) => (
+                    <button
+                      key={src}
+                      onClick={() => setLightbox(i)}
+                      className="group relative aspect-[4/5] overflow-hidden rounded-lg bg-secondary/60 cursor-zoom-in"
+                    >
+                      <ProjectDetailImage
+                        src={src}
+                        alt={`${project.title} screenshot ${i + 1}`}
+                        className="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </motion.div>
 
           <motion.div
@@ -213,6 +262,52 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
           </motion.div>
         </div>
       </div>
+
+      {lightbox !== null && (
+        <div
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+          onClick={() => setLightbox(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <button
+            className="absolute top-4 right-4 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+            onClick={() => setLightbox(null)}
+            aria-label="Close"
+          >
+            <X className="w-6 h-6" />
+          </button>
+          {images.length > 1 && (
+            <>
+              <button
+                className="absolute left-4 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+                onClick={(e) => { e.stopPropagation(); step(-1) }}
+                aria-label="Previous"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+              <button
+                className="absolute right-4 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+                onClick={(e) => { e.stopPropagation(); step(1) }}
+                aria-label="Next"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </>
+          )}
+          <img
+            src={images[lightbox]}
+            alt={`${project.title} screenshot ${lightbox + 1}`}
+            className="max-w-full max-h-[90vh] object-contain rounded-lg"
+            onClick={(e) => e.stopPropagation()}
+          />
+          {images.length > 1 && (
+            <p className="absolute bottom-4 text-white/70 text-sm">
+              {lightbox + 1} / {images.length}
+            </p>
+          )}
+        </div>
+      )}
     </main>
   )
 }
