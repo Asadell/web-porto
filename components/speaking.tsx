@@ -51,6 +51,17 @@ const talks: Talk[] = [
     photos: p("backend", ["2.webp", "1.webp", "3.webp", "4.webp", "5.webp"]),
   },
   {
+    id: "design-thinking",
+    title: "Design Thinking",
+    event: "DYNAMIC HIMIT PENS 2025",
+    date: "May 16, 2026",
+    role: "Speaker",
+    description:
+      "Introduced the design thinking process to HIMIT PENS students, from empathizing with users to prototyping and testing, using a real local app as a case study for turning problems into product ideas.",
+    topics: ["Design Thinking", "UI/UX", "Ideation"],
+    photos: p("design-thinking", ["1.webp", "2.webp", "3.webp"]),
+  },
+  {
     id: "git-guest-lecture",
     title: "Git for Real Teams: Failure Stories & Pull Requests",
     event: "Guest Lecture",
@@ -74,18 +85,6 @@ const talks: Talk[] = [
     photos: p("rima", ["2.webp", "3.webp", "4.webp", "1.webp", "5.webp", "6.webp"]),
     project: "reading-manager-app",
   },
-  // Hidden until photos are available.
-  // {
-  //   id: "design-thinking",
-  //   title: "Design Thinking",
-  //   event: "DYNAMIC HIMIT PENS 2025",
-  //   date: "2025",
-  //   role: "Speaker",
-  //   description:
-  //     "Introduced the design thinking process, from empathizing with users to prototyping and testing, as a way to turn real problems into product ideas.",
-  //   topics: ["Design Thinking", "UI/UX", "Ideation"],
-  //   photos: [],
-  // },
   {
     id: "miniclass-backend",
     title: "Unlock the Power of Backend: Easy CRUD APIs for Task Management",
