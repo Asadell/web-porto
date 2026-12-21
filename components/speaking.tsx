@@ -59,7 +59,7 @@ const talks: Talk[] = [
     description:
       "Introduced the design thinking process to HIMIT PENS students, from empathizing with users to prototyping and testing, using a real local app as a case study for turning problems into product ideas.",
     topics: ["Design Thinking", "UI/UX", "Ideation"],
-    photos: p("design-thinking", ["1.webp", "2.webp", "3.webp"]),
+    photos: p("design-thinking", ["cover.webp", "1.webp", "2.webp", "3.webp"]),
   },
   {
     id: "git-guest-lecture",
