@@ -27,14 +27,14 @@ const achievementsData: {
     id: 5,
     title: "Hackathon KMIPN VIII 2026",
     achievements: ["2nd Place", "Vinara: AI Visual Assistant"],
-    image: "/achievements/kmipn-2026.jpg",
+    image: "/achievements/kmipn-2026.webp",
     project: "vinara-visual-assistant",
   },
   {
     id: 4,
     title: "Flutter Fusion: Connect & Create 2026",
     achievements: ["2nd Honorable Mention - Resummy App"],
-    image: "/achievements/flutter-fusion-2026.jpg",
+    image: "/achievements/flutter-fusion-2026.webp",
     project: "resummy-app",
   },
   {
@@ -45,20 +45,20 @@ const achievementsData: {
       "Top 2 Best Mobile",
       "Best Human Capital",
     ],
-    image: "/achievements/pensfest2025.JPG",
+    image: "/achievements/pensfest2025.webp",
     project: "reading-manager-app",
   },
   {
     id: 2,
     title: "Decode 2024 - Universitas Negeri Jakarta",
     achievements: ["3rd Winner - National CP"],
-    image: "/achievements/decode-2024.jpg",
+    image: "/achievements/decode-2024.webp",
   },
   {
     id: 3,
     title: "Srifoton 2024 - Universitas Sriwijaya",
     achievements: ["Finalist - National CP"],
-    image: "/achievements/srifoton-2024.jpg",
+    image: "/achievements/srifoton-2024.webp",
   },
 ];
 
@@ -71,13 +71,13 @@ function AchievementImage({
   alt: string;
   className: string;
 }) {
-  const [imageSrc, setImageSrc] = useState("/default.png");
+  const [imageSrc, setImageSrc] = useState("/default.webp");
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (!src || src === "/default.png") {
+    if (!src || src === "/default.webp") {
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setImageSrc("/default.png");
+      setImageSrc("/default.webp");
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsLoading(false);
       return;
@@ -92,7 +92,7 @@ function AchievementImage({
     };
 
     img.onerror = () => {
-      setImageSrc("/default.png");
+      setImageSrc("/default.webp");
       setIsLoading(false);
     };
 
@@ -142,7 +142,7 @@ export default function Achievements() {
                       whileHover={{ scale: 1.02 }}
                       transition={{ duration: 0.3 }}>
                       <AchievementImage
-                        src={achievement.image || "/default.png"}
+                        src={achievement.image || "/default.webp"}
                         alt={achievement.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />

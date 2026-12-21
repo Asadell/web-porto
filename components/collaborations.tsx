@@ -15,7 +15,7 @@ const collaborations: Collaboration[] = [
   {
     id: "1",
     name: "Tech Company A",
-    logo: "/tech-company-logo-a.jpg",
+    logo: "/tech-company-logo-a.webp",
     role: "Full Stack Developer",
     year: "2023-2024",
     description: "Built scalable web applications and improved platform performance",
@@ -31,7 +31,7 @@ const collaborations: Collaboration[] = [
   {
     id: "3",
     name: "Startup C",
-    logo: "/startup-logo-c.jpg",
+    logo: "/startup-logo-c.webp",
     role: "Lead Developer",
     year: "2023",
     description: "Architected and led development of core product features",

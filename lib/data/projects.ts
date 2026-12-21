@@ -30,7 +30,7 @@ export interface Project {
   repoUrl: string | null;
 }
 
-const g = (folder: string, files: string[]) => files.map((f) => `/projects/${folder}/${f}.jpg`);
+const g = (folder: string, files: string[]) => files.map((f) => `/projects/${folder}/${f}.webp`);
 
 export const projectsData: Project[] = [
   // ───────────────────────── Featured ─────────────────────────
@@ -40,7 +40,7 @@ export const projectsData: Project[] = [
     description:
       "Voice-first Android assistant for blind and low-vision users: obstacle warnings, Rupiah recognition, text reading, and sidewalk navigation that work offline.",
     tags: ["Flutter", "TensorFlow Lite", "YOLO11", "FastAPI", "Moondream2", "Accessibility"],
-    image: "/projects/vinara/cover.jpg",
+    image: "/projects/vinara/cover.webp",
     gallery: g("vinara", ["1", "2", "3", "4", "award"]),
     slug: "vinara-visual-assistant",
     category: "AI / ML",
@@ -78,7 +78,7 @@ export const projectsData: Project[] = [
     description:
       "Multi-tenant campus food ordering, delivery, and wallet platform with QRIS payments, append-only ledger, and zero-downtime deployments.",
     tags: ["Laravel", "ASP.NET Core", "PostgreSQL", "Redis", "Docker", "Midtrans", "Grafana"],
-    image: "/projects/foodlab/cover.jpg",
+    image: "/projects/foodlab/cover.webp",
     gallery: g("foodlab", ["1", "2", "3", "4", "5", "6"]),
     slug: "foodlab-campus-delivery",
     category: "Backend & DevOps",
@@ -115,7 +115,7 @@ export const projectsData: Project[] = [
     description:
       "AI-powered server monitoring system that detects anomalies, performs automated root cause analysis with an LLM, and gates self-healing actions.",
     tags: ["Go", "ASP.NET Core", "NATS", "PostgreSQL", "Docker", "LLM"],
-    image: "/projects/adma/cover.jpg",
+    image: "/projects/adma/cover.webp",
     gallery: g("adma", ["web-1", "web-2", "web-3", "web-4", "web-5"]),
     slug: "adma-devops-monitor",
     category: "Backend & DevOps",
@@ -145,7 +145,7 @@ export const projectsData: Project[] = [
     title: "Retail Intelligence System",
     description: "Real-time video analytics platform for retail environments with multi-person detection, foot traffic heatmap, and queue monitoring.",
     tags: ["Python", "YOLO11", "FastAPI", "React", "WebSocket", "OpenCV"],
-    image: "/projects/retail/cover.jpg",
+    image: "/projects/retail/cover.webp",
     gallery: g("retail", ["1", "2", "3"]),
     slug: "retail-intelligence-system",
     category: "AI / ML",
@@ -176,7 +176,7 @@ export const projectsData: Project[] = [
     description:
       "Offline computer vision system that finds disaster victims in aerial drone photos, tags GPS positions, and builds an evacuation priority heatmap.",
     tags: ["Python", "YOLOv8", "ONNX", "OpenCV", "Computer Vision"],
-    image: "/projects/skyrescue/cover.jpg",
+    image: "/projects/skyrescue/cover.webp",
     gallery: g("skyrescue", ["1", "2", "3"]),
     slug: "skyrescue-drone-detection",
     category: "AI / ML",
@@ -210,7 +210,7 @@ export const projectsData: Project[] = [
     title: "Resummy App",
     description: "Mobile app for CV building, ATS conversion, CV analysis, and AI-powered interview simulation with STAR-method feedback.",
     tags: ["Flutter", "Gemini AI", "Firebase", "SQLite", "Clean Architecture"],
-    image: "/projects/resummy/cover.jpg",
+    image: "/projects/resummy/cover.webp",
     gallery: g("resummy", ["1", "2", "3", "4"]),
     slug: "resummy-app",
     category: "Mobile",
@@ -243,7 +243,7 @@ export const projectsData: Project[] = [
     description:
       "Smart reading assistant with AI-powered Q&A, auto quizzes, summaries, and semantic search over your PDFs using RAG and Gemini.",
     tags: ["Flutter", "FastAPI", "Gemini API", "RAG", "pgvector"],
-    image: "/rima.png",
+    image: "/rima.webp",
     gallery: g("rima", ["1", "2", "3", "4"]),
     slug: "reading-manager-app",
     category: "AI / ML",
@@ -280,7 +280,7 @@ export const projectsData: Project[] = [
     description:
       "AI waste reporting platform: citizens photograph garbage, a MobileNetV2 model classifies it, and admins follow up on a map-based dashboard.",
     tags: ["Laravel", "React", "Flutter", "TensorFlow", "FastAPI", "PostgreSQL", "Docker"],
-    image: "/projects/smart-waste/cover.jpg",
+    image: "/projects/smart-waste/cover.webp",
     gallery: g("smart-waste", ["web-1", "web-2", "web-3", "web-4", "app-1", "app-2", "app-3", "app-4"]),
     slug: "smart-waste-management",
     category: "AI / ML",
@@ -317,7 +317,7 @@ export const projectsData: Project[] = [
     description:
       "Browser-based benchmark comparing four open-source vision models (YOLO-World, YOLOE, Grounding DINO, Grounded-SAM) for blind navigation.",
     tags: ["Python", "FastAPI", "YOLOE", "Grounding DINO", "Next.js"],
-    image: "/projects/ocula/cover.jpg",
+    image: "/projects/ocula/cover.webp",
     gallery: g("ocula", ["1"]),
     slug: "ocula-vision-benchmark",
     category: "AI / ML",
@@ -348,7 +348,7 @@ export const projectsData: Project[] = [
     description:
       "Mobile ML app for house price prediction using TensorFlow Lite with user-contributed training data",
     tags: ["Flutter", "TensorFlow Lite", "Firebase ML"],
-    image: "/homepredictor.png",
+    image: "/homepredictor.webp",
     slug: "house-price-predictor",
     category: "AI / ML",
     year: 2025,
@@ -383,7 +383,7 @@ export const projectsData: Project[] = [
     description:
       "Online UTBK tryout platform migrated from Laravel to Golang & Next.js for better performance",
     tags: ["Golang", "Next.js", "TypeScript", "Tailwind"],
-    image: "/nusajar.png",
+    image: "/nusajar.webp",
     slug: "nusajar-utbk-platform",
     category: "Web",
     year: 2025,
@@ -416,7 +416,7 @@ export const projectsData: Project[] = [
     description:
       "Complete school management system with attendance, scheduling, and online examination features",
     tags: ["Laravel", "Inertia.js", "React", "MySQL", "RBAC"],
-    image: "/school-website.png",
+    image: "/school-website.webp",
     slug: "school-mitra-harapan",
     category: "Web",
     year: 2025,
@@ -448,7 +448,7 @@ export const projectsData: Project[] = [
     title: "Glamora: Beauty & Face Analysis Website",
     description: "Modern beauty website featuring face analysis, skin progress tracking, and virtual try-on pages.",
     tags: ["Next.js", "TypeScript", "Tailwind"],
-    image: "/projects/glamora/cover.jpg",
+    image: "/projects/glamora/cover.webp",
     gallery: g("glamora", ["1"]),
     slug: "glamora-beauty",
     category: "Web",
@@ -471,7 +471,7 @@ export const projectsData: Project[] = [
     description:
       "Central single sign-on and member platform for HIMIT PENS: users, achievements, official document generation, and public API.",
     tags: ["Laravel", "MySQL", "JWT", "REST API", "Docker"],
-    image: "/default.png",
+    image: "/default.webp",
     slug: "himit-onegate-system",
     category: "Backend & DevOps",
     year: 2025,
@@ -503,7 +503,7 @@ export const projectsData: Project[] = [
     title: "HIMIT Dynamic: Event & Attendance",
     description: "Event and attendance app for HIMIT PENS that logs in via One Gate, with QR attendance sessions, committees, FCM notifications, and Excel export.",
     tags: ["Laravel", "JWT", "Firebase FCM", "MySQL", "Vite"],
-    image: "/projects/himit-dynamic/cover.jpg",
+    image: "/projects/himit-dynamic/cover.webp",
     gallery: g("himit-dynamic", ["1", "2"]),
     slug: "himit-dynamic-attendance",
     category: "Web",
@@ -533,7 +533,7 @@ export const projectsData: Project[] = [
     description:
       "Association website with dynamic content management for agenda, articles, and community profiles",
     tags: ["Laravel", "MySQL", "REST API"],
-    image: "/default.png",
+    image: "/default.webp",
     slug: "himit-itds-website",
     category: "Web",
     year: 2025,
@@ -569,7 +569,7 @@ export const projectsData: Project[] = [
     description:
       "IoT-based livestock monitoring system with RFID integration for real-time health tracking",
     tags: ["Golang", "Flutter", "Firebase", "MQTT", "IoT"],
-    image: "/dcows.png",
+    image: "/dcows.webp",
     slug: "dcows-livestock-monitoring",
     category: "Mobile",
     year: 2025,
@@ -601,7 +601,7 @@ export const projectsData: Project[] = [
     title: "Routify: Daily Planner & Workout Tracker",
     description: "Flutter app combining daily schedules, tasks, and workout tracking, with per-day bootcamp schedules and recurring routines.",
     tags: ["Flutter", "Dart", "Local Notifications"],
-    image: "/projects/routify/cover.jpg",
+    image: "/projects/routify/cover.webp",
     gallery: g("routify", ["home", "schedule", "task", "workout"]),
     slug: "routify-planner",
     category: "Mobile",
@@ -630,7 +630,7 @@ export const projectsData: Project[] = [
     description:
       "Organization management app with Firebase RBAC and real-time QR code attendance system",
     tags: ["Flutter", "Firebase", "RBAC", "QR Code"],
-    image: "/vorka.png",
+    image: "/vorka.webp",
     slug: "vorka-organization-app",
     category: "Mobile",
     year: 2024,
@@ -664,7 +664,7 @@ export const projectsData: Project[] = [
     description:
       "Location-based hotel booking platform with Google Maps integration and instant reservation",
     tags: ["Flutter", "Google Maps API", "Firebase"],
-    image: "/stayzio.png",
+    image: "/stayzio.webp",
     gallery: g("stayzio", ["1", "2"]),
     slug: "hotel-booking-app",
     category: "Mobile",

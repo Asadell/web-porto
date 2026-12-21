@@ -85,7 +85,7 @@ export default function Hero() {
         >
           <div className="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80">
             <img
-              src="/professional-developer-avatar.png"
+              src="/professional-developer-avatar.webp"
               alt="Asadel - Full Stack Developer"
               className="w-full h-full rounded-2xl object-cover border-4 border-accent shadow-2xl hover:shadow-blue-500/30 transition"
             />

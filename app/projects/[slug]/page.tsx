@@ -31,8 +31,8 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
       : []),
   ]
 
-  const images = (project.gallery?.length ? project.gallery : [project.image || "/default.png"]).filter(
-    (src, i, arr) => arr.indexOf(src) === i && !(src === "/default.png" && arr.length > 1),
+  const images = (project.gallery?.length ? project.gallery : [project.image || "/default.webp"]).filter(
+    (src, i, arr) => arr.indexOf(src) === i && !(src === "/default.webp" && arr.length > 1),
   )
   const step = (dir: number) =>
     setLightbox((i) => (i === null ? null : (i + dir + images.length) % images.length))
@@ -46,7 +46,7 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
         alt={alt}
         className={className}
         onError={(e) => {
-          setImgSrc("/default.png")
+          setImgSrc("/default.webp")
         }}
       />
     )

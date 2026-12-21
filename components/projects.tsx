@@ -65,13 +65,13 @@ export default function Projects() {
   }
 
   function ProjectImage({ src, alt, className }: { src: string; alt: string; className: string }) {
-    const [imageSrc, setImageSrc] = useState("/default.png")
+    const [imageSrc, setImageSrc] = useState("/default.webp")
     const [isPortrait, setIsPortrait] = useState(false)
 
     useEffect(() => {
-      if (!src || src === "/default.png") {
+      if (!src || src === "/default.webp") {
         // eslint-disable-next-line react-hooks/set-state-in-effect
-        setImageSrc("/default.png")
+        setImageSrc("/default.webp")
         return
       }
 
@@ -81,7 +81,7 @@ export default function Projects() {
         // Phone screenshots: show whole screen instead of cropping
         setIsPortrait(img.naturalHeight > img.naturalWidth * 1.05)
       }
-      img.onerror = () => setImageSrc("/default.png")
+      img.onerror = () => setImageSrc("/default.webp")
       img.src = src
     }, [src])
 
@@ -205,7 +205,7 @@ export default function Projects() {
                     transition={{ duration: 0.3 }}
                   >
                     <ProjectImage
-                      src={project.image || "/default.png"}
+                      src={project.image || "/default.webp"}
                       alt={project.title}
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
                     />
