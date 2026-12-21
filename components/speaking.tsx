@@ -96,7 +96,14 @@ const talks: Talk[] = [
     description:
       "Mini class on building CRUD APIs for a task management app, part of a team-based program where first-year students build a website and compete as finalists.",
     topics: ["REST API", "CRUD", "Backend"],
-    photos: p("miniclass", ["poster.webp", "certificate.webp"]),
+    photos: p("miniclass", [
+      "poster.webp",
+      "practice-1.webp",
+      "practice-2.webp",
+      "practice-3.webp",
+      "practice-4.webp",
+      "certificate.webp",
+    ]),
     cover: "/speaking/miniclass/cover.webp",
   },
 ];
