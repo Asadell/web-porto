@@ -3,13 +3,14 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Award, ArrowUpRight, X } from "lucide-react";
+import { Award, ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 
 const achievementsData: {
   id: number;
   title: string;
   achievements: string[];
   image: string;
+  gallery?: string[];
   project?: string;
 }[] = [
   {
@@ -23,7 +24,8 @@ const achievementsData: {
     id: 4,
     title: "Flutter Fusion: Connect & Create 2026",
     achievements: ["2nd Honorable Mention - Resummy App"],
-    image: "/achievements/flutter-fusion-2026.webp",
+    image: "/achievements/flutter-fusion-2026-cover.webp",
+    gallery: ["/achievements/flutter-fusion-2026-stage.webp", "/achievements/flutter-fusion-2026.webp"],
     project: "resummy-app",
   },
   {
@@ -35,6 +37,11 @@ const achievementsData: {
       "Best Human Capital",
     ],
     image: "/achievements/pensfest2025.webp",
+    gallery: [
+      "/achievements/pensfest2025.webp",
+      "/achievements/pensfest2025-backend.webp",
+      "/achievements/pensfest2025-mobile.webp",
+    ],
     project: "reading-manager-app",
   },
   {
@@ -93,6 +100,9 @@ function AchievementImage({
 
 export default function Achievements() {
   const [preview, setPreview] = useState<(typeof achievementsData)[number] | null>(null);
+  const [idx, setIdx] = useState(0);
+  const images = preview ? (preview.gallery ?? [preview.image]) : [];
+  const step = (d: number) => setIdx((i) => (i + d + images.length) % images.length);
 
   return (
     <section className="bg-card">
@@ -130,7 +140,10 @@ export default function Achievements() {
                     {/* Image Container */}
                     <button
                       type="button"
-                      onClick={() => setPreview(achievement)}
+                      onClick={() => {
+                        setIdx(0);
+                        setPreview(achievement);
+                      }}
                       aria-label={`View ${achievement.title} photo`}
                       className="relative overflow-hidden aspect-[4/3] bg-secondary cursor-zoom-in block w-full">
                       <AchievementImage
@@ -184,13 +197,38 @@ export default function Achievements() {
             aria-label="Close">
             <X className="w-7 h-7" />
           </button>
+          {images.length > 1 && (
+            <>
+              <button
+                className="absolute left-2 sm:left-6 p-2 text-white/80 hover:text-white"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  step(-1);
+                }}
+                aria-label="Previous">
+                <ChevronLeft className="w-9 h-9" />
+              </button>
+              <button
+                className="absolute right-2 sm:right-6 p-2 text-white/80 hover:text-white"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  step(1);
+                }}
+                aria-label="Next">
+                <ChevronRight className="w-9 h-9" />
+              </button>
+            </>
+          )}
           <img
-            src={preview.image}
+            src={images[idx]}
             alt={preview.title}
             className="max-h-[85vh] max-w-[92vw] object-contain rounded-lg"
             onClick={(e) => e.stopPropagation()}
           />
-          <p className="absolute bottom-4 left-0 right-0 text-center text-sm text-white/80">{preview.title}</p>
+          <p className="absolute bottom-4 left-0 right-0 text-center text-sm text-white/80">
+            {preview.title}
+            {images.length > 1 && ` · ${idx + 1} / ${images.length}`}
+          </p>
         </div>
       )}
     </section>
