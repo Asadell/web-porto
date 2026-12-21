@@ -2,9 +2,41 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Award } from "lucide-react";
+import Link from "next/link";
+import { Award, ArrowUpRight } from "lucide-react";
 
-const achievementsData = [
+function CardWrapper({ project, children }: { project?: string; children: React.ReactNode }) {
+  if (project) {
+    return (
+      <Link href={`/projects/${project}`} className="group cursor-pointer h-full block">
+        {children}
+      </Link>
+    );
+  }
+  return <div className="group h-full">{children}</div>;
+}
+
+const achievementsData: {
+  id: number;
+  title: string;
+  achievements: string[];
+  image: string;
+  project?: string;
+}[] = [
+  {
+    id: 5,
+    title: "Hackathon KMIPN VIII 2026",
+    achievements: ["2nd Place", "Vinara: AI Visual Assistant"],
+    image: "/achievements/kmipn-2026.jpg",
+    project: "vinara-visual-assistant",
+  },
+  {
+    id: 4,
+    title: "Flutter Fusion: Connect & Create 2026",
+    achievements: ["2nd Honorable Mention - Resummy App"],
+    image: "/achievements/flutter-fusion-2026.jpg",
+    project: "resummy-app",
+  },
   {
     id: 1,
     title: "PENS FEST 2025",
@@ -14,18 +46,19 @@ const achievementsData = [
       "Best Human Capital",
     ],
     image: "/achievements/pensfest2025.JPG",
+    project: "reading-manager-app",
   },
   {
     id: 2,
-    title: "Decode 2024",
+    title: "Decode 2024 - Universitas Negeri Jakarta",
     achievements: ["3rd Winner - National CP"],
-    image: "/achievements/decode-2024.png",
+    image: "/achievements/decode-2024.jpg",
   },
   {
     id: 3,
-    title: "Srifoton 2024",
+    title: "Srifoton 2024 - Universitas Sriwijaya",
     achievements: ["Finalist - National CP"],
-    image: "/achievements/srifoton-2024.png",
+    image: "/achievements/srifoton-2024.jpg",
   },
 ];
 
@@ -101,7 +134,7 @@ export default function Achievements() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}>
-                <div className="group cursor-pointer h-full">
+                <CardWrapper project={achievement.project}>
                   <div className="bg-background rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 h-full flex flex-col">
                     {/* Image Container */}
                     <motion.div
@@ -122,6 +155,11 @@ export default function Achievements() {
                       <h3 className="font-semibold text-base mb-3 group-hover:text-accent transition-colors">
                         {achievement.title}
                       </h3>
+                      {achievement.project && (
+                        <p className="text-xs text-muted-foreground mb-3 -mt-1 inline-flex items-center gap-1 group-hover:text-accent transition-colors">
+                          View project <ArrowUpRight className="w-3 h-3" />
+                        </p>
+                      )}
 
                       {/* Badges */}
                       <div className="flex flex-wrap gap-2 mt-auto">
@@ -135,7 +173,7 @@ export default function Achievements() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </CardWrapper>
               </motion.div>
             ))}
           </div>

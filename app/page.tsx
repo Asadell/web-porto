@@ -9,6 +9,7 @@ import Contact from "@/components/contact";
 import Footer from "@/components/footer";
 import Organizations from "@/components/organizations";
 import Achievements from "@/components/achievements";
+import Speaking from "@/components/speaking";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
         <Skills />
         <Projects />
         <Achievements />
+        <Speaking />
         {/* <Collaborations /> */}
         {/* <Organizations /> */}
         <Articles />
