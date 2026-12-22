@@ -3,6 +3,7 @@
 import { use, useState } from "react"
 import { notFound } from "next/navigation"
 import Link from "next/link"
+import { GooglePlayIcon } from "@/components/icons/google-play"
 import { Globe, Play, Download, Github, ChevronLeft, ChevronRight, Check, Trophy, Users, X } from "lucide-react"
 import { motion } from "framer-motion"
 import { projectsData } from "@/lib/data/projects"
@@ -81,12 +82,19 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
             </p>
             <h1 className="text-5xl sm:text-6xl font-bold">{project.title}</h1>
             <p className="text-xl text-muted-foreground">{project.description}</p>
-            {(project.award || project.team) && (
+            {(project.award || project.team || project.playStoreUrl) && (
               <div className="flex flex-wrap gap-3 pt-2">
                 {project.award && (
                   <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/20 text-sm font-medium">
                     <Trophy className="w-4 h-4" />
                     {project.award}
+                  </span>
+                )}
+                {project.playStoreUrl && (
+                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/20 text-sm font-medium">
+                    <GooglePlayIcon className="w-4 h-4" />
+                    Live on Google Play
+                    {project.playStoreDownloads && <span className="opacity-70">· {project.playStoreDownloads} users</span>}
                   </span>
                 )}
                 {project.team && (

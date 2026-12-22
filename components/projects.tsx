@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react"
 import Link from "next/link"
+import { GooglePlayIcon } from "@/components/icons/google-play"
 import { RotateCcw, ChevronDown, Trophy } from "lucide-react"
 import { motion } from "framer-motion"
 import { projectsData, type ProjectCategory } from "@/lib/data/projects"
@@ -9,9 +10,9 @@ import { projectsData, type ProjectCategory } from "@/lib/data/projects"
 const CATEGORIES: ("All" | ProjectCategory)[] = ["All", "AI / ML", "Mobile", "Web", "Backend & DevOps"]
 const TAG_PREVIEW = 14
 
-// Featured first, then newest
+// Featured first (in the order listed in projects.ts), then the rest newest first
 const sortedProjects = [...projectsData].sort(
-  (a, b) => Number(!!b.featured) - Number(!!a.featured) || b.year - a.year,
+  (a, b) => Number(!!b.featured) - Number(!!a.featured) || (a.featured ? 0 : b.year - a.year),
 )
 
 export default function Projects() {
@@ -19,6 +20,7 @@ export default function Projects() {
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("All")
   const [showAllTags, setShowAllTags] = useState(false)
   const [displayCount, setDisplayCount] = useState(6)
+  const [onPlayStore, setOnPlayStore] = useState(false)
 
   const inCategory = useMemo(
     () => (category === "All" ? sortedProjects : sortedProjects.filter((p) => p.category === category)),
@@ -35,14 +37,18 @@ export default function Projects() {
     ? allTags
     : [...allTags.slice(0, TAG_PREVIEW), ...selectedTags.filter((t) => !allTags.slice(0, TAG_PREVIEW).includes(t))]
 
+  const playStoreCount = inCategory.filter((p) => p.playStoreUrl).length
+
   const filteredProjects = useMemo(() => {
-    if (selectedTags.length === 0) return inCategory
-    return inCategory.filter((project) => selectedTags.every((tag) => project.tags.includes(tag)))
-  }, [selectedTags, inCategory])
+    const base = onPlayStore ? inCategory.filter((p) => p.playStoreUrl) : inCategory
+    if (selectedTags.length === 0) return base
+    return base.filter((project) => selectedTags.every((tag) => project.tags.includes(tag)))
+  }, [selectedTags, inCategory, onPlayStore])
 
   const selectCategory = (c: (typeof CATEGORIES)[number]) => {
     setCategory(c)
     setSelectedTags([])
+    setOnPlayStore(false)
     setDisplayCount(6)
   }
 
@@ -57,6 +63,7 @@ export default function Projects() {
   const resetFilters = () => {
     setSelectedTags([])
     setCategory("All")
+    setOnPlayStore(false)
     setDisplayCount(6)
   }
 
@@ -140,6 +147,31 @@ export default function Projects() {
           </div>
           <p className="text-sm text-muted-foreground font-medium">Filter by technology:</p>
           <div className="flex flex-wrap items-center gap-3">
+            {playStoreCount > 0 && (
+              <motion.button
+                onClick={() => {
+                  setOnPlayStore((v) => !v)
+                  setDisplayCount(6)
+                }}
+                aria-pressed={onPlayStore}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition cursor-pointer border ${
+                  onPlayStore
+                    ? "bg-accent text-accent-foreground border-accent shadow-md"
+                    : "bg-background text-foreground border-border hover:shadow-sm"
+                }`}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.3 }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <span className={onPlayStore ? "rounded-full bg-white p-0.5 -ml-1" : "-ml-0.5"}>
+                  <GooglePlayIcon className="w-3.5 h-3.5" />
+                </span>
+                On Google Play <span className="text-xs opacity-60">{playStoreCount}</span>
+              </motion.button>
+            )}
             {visibleTags.map((tag, index) => (
               <motion.button
                 key={tag}
@@ -169,7 +201,7 @@ export default function Projects() {
               </button>
             )}
 
-            {(selectedTags.length > 0 || category !== "All") && (
+            {(selectedTags.length > 0 || category !== "All" || onPlayStore) && (
               <motion.button
                 onClick={resetFilters}
                 className="ml-2 px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-accent to-blue-500 text-accent-foreground hover:shadow-lg transition cursor-pointer relative overflow-hidden group"
@@ -209,11 +241,26 @@ export default function Projects() {
                       alt={project.title}
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
                     />
-                    {project.award && (
-                      <span className="absolute top-3 left-3 right-3 w-fit max-w-full inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 dark:bg-zinc-900/85 backdrop-blur-sm text-foreground border border-border text-xs font-medium shadow-sm">
-                        <Trophy className="w-3.5 h-3.5 shrink-0 text-accent" />
-                        <span className="truncate">{project.award}</span>
-                      </span>
+                    {(project.award || project.playStoreUrl) && (
+                      <div className="absolute top-3 left-3 right-3 flex flex-wrap gap-1.5">
+                        {project.award && (
+                          <span className="w-fit max-w-full inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 dark:bg-zinc-900/85 backdrop-blur-sm text-foreground border border-border text-xs font-medium shadow-sm">
+                            <Trophy className="w-3.5 h-3.5 shrink-0 text-accent" />
+                            <span className="truncate">{project.award}</span>
+                          </span>
+                        )}
+                        {project.playStoreUrl && (
+                          <span className="w-fit inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 dark:bg-zinc-900/85 backdrop-blur-sm text-foreground border border-border text-xs font-medium shadow-sm">
+                            <GooglePlayIcon className="w-3.5 h-3.5 shrink-0" />
+                            <span>
+                              On Google Play
+                              {project.playStoreDownloads && (
+                                <span className="text-muted-foreground"> · {project.playStoreDownloads} users</span>
+                              )}
+                            </span>
+                          </span>
+                        )}
+                      </div>
                     )}
                   </motion.div>
                   <div className="space-y-2">
