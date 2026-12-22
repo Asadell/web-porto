@@ -26,6 +26,8 @@ export interface Project {
   architecture: string;
   liveUrl: string | null;
   playStoreUrl: string | null;
+  /** Install count as shown on Google Play, e.g. "1K+" */
+  playStoreDownloads?: string;
   apkUrl: string | null;
   repoUrl: string | null;
 }
@@ -105,13 +107,51 @@ export const projectsData: Project[] = [
     architecture:
       "Laravel + MySQL core API alongside ASP.NET Core services on PostgreSQL and Redis. Firebase for push notifications, Midtrans for payments. Everything containerized with Docker, deployed through a GitOps pipeline with blue-green switching, and observed with Prometheus and Grafana.",
     liveUrl: null,
-    playStoreUrl: null,
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.foodlab.pens",
+    playStoreDownloads: "1K+",
+    apkUrl: null,
+    repoUrl: null,
+  },
+  {
+    id: 1,
+    title: "RiMa: Reading Manager App",
+    description:
+      "Smart reading assistant with AI-powered Q&A, auto quizzes, summaries, and semantic search over your PDFs using RAG and Gemini.",
+    tags: ["Flutter", "FastAPI", "Gemini API", "RAG", "pgvector"],
+    image: "/rima.webp",
+    gallery: g("rima", ["1", "2", "3", "4"]),
+    slug: "reading-manager-app",
+    category: "AI / ML",
+    year: 2025,
+    featured: true,
+    award: "Top 1 Back-End Architecture · PensFest 2025",
+    team: "Team Lead",
+    role: "Team Lead, Backend (AI/RAG) & Mobile Developer",
+    duration: "Mar 2025 - Nov 2025",
+    challenge:
+      "Students scatter PDFs across apps, forget where they stopped, and read passively. The app needed to understand context from large PDF documents and give accurate answers tied to the source.",
+    solution:
+      "Built a smart reading assistant in Flutter with one library, progress tracking, AI chat per book, and auto-generated quizzes. Designed the RAG backend (FastAPI + pgvector + Gemini) so answers stay grounded in the uploaded document.",
+    impact:
+      "Won Top 1 Back-End Architecture and Top 2 Mobile at PensFest 2025, and is published on Google Play.",
+    keyFeatures: [
+      "AI chat per book with answers grounded in the PDF (RAG)",
+      "Auto-generated quizzes from uploaded documents",
+      "Automatic document summarization using Gemini API",
+      "Book tracking and reading progress management",
+      "Smart annotations and highlighting system",
+      "Semantic search across document library",
+    ],
+    architecture:
+      "Flutter mobile app backed by a FastAPI RAG service: PDFs are chunked and embedded into PostgreSQL + pgvector, retrieved by similarity, and answered by Gemini. Firebase for user data and document storage.",
+    liveUrl: null,
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.bfour.rima_app",
     apkUrl: null,
     repoUrl: null,
   },
   {
     id: 102,
-    title: "ADMA - Agentic DevOps Monitor",
+    title: "ADMA: Agentic DevOps Monitoring Agents",
     description:
       "AI-powered server monitoring system that detects anomalies, performs automated root cause analysis with an LLM, and gates self-healing actions.",
     tags: ["Go", "ASP.NET Core", "NATS", "PostgreSQL", "Docker", "LLM"],
@@ -137,6 +177,72 @@ export const projectsData: Project[] = [
     architecture: "Microservices architecture with Go and ASP.NET Core. NATS for event-driven messaging. PostgreSQL for telemetry data. LLM integration for agentic diagnostic workflows. React (Vite) operator dashboard with SignalR live updates and Keycloak auth.",
     liveUrl: null,
     playStoreUrl: null,
+    apkUrl: null,
+    repoUrl: null,
+  },
+  {
+    id: 103,
+    title: "Resummy App",
+    description: "Mobile app for CV building, ATS conversion, CV analysis, and AI-powered interview simulation with STAR-method feedback.",
+    tags: ["Flutter", "Gemini AI", "Firebase", "SQLite", "Clean Architecture"],
+    image: "/projects/resummy/cover.webp",
+    gallery: g("resummy", ["1", "2", "3", "4"]),
+    slug: "resummy-app",
+    category: "Mobile",
+    year: 2026,
+    featured: true,
+    award: "2nd Honorable Mention · Flutter Fusion 2026",
+    team: "Team of 3 (Team Lead)",
+    role: "Team Lead & Flutter Developer",
+    duration: "Jan 2026 - Feb 2026",
+    challenge: "Fresh graduates send CVs that fail ATS screening and rarely practice interviews. We needed a comprehensive, AI-driven mobile app for real-time CV analysis and mock interviews, while overcoming API quota limits and ensuring offline capability.",
+    solution: "Designed an offline-first Flutter application using SQLite and Firebase synchronization. Implemented a round-robin system across 51 Gemini API keys to handle high-throughput requests without bottlenecks.",
+    impact: "Won 2nd Honorable Mention at Flutter Fusion: Connect & Create 2026 (GDG Surabaya, judged by a Flutter GDE). Gives job seekers one tool for resume improvement and interview preparation that keeps working offline.",
+    keyFeatures: [
+      "CV builder and ATS-friendly CV converter",
+      "AI-powered CV analysis and translation",
+      "Interview simulation with STAR-method feedback",
+      "Offline-first architecture with automatic sync",
+      "Gemini API round-robin system for high throughput",
+      "Clean Architecture implementation",
+    ],
+    architecture: "Flutter frontend with Clean Architecture. Offline-first local SQLite database that syncs to Firebase Firestore when online. Custom API key rotation strategy for LLM access.",
+    liveUrl: null,
+    playStoreUrl: null,
+    apkUrl: null,
+    repoUrl: "https://github.com/Asadell/resummy_app",
+  },
+  {
+    id: 2,
+    title: "D-Cows Livestock Monitoring",
+    description:
+      "IoT-based livestock monitoring system with RFID integration for real-time health tracking",
+    tags: ["Golang", "Flutter", "Firebase", "MQTT", "IoT"],
+    image: "/dcows.webp",
+    slug: "dcows-livestock-monitoring",
+    category: "Mobile",
+    year: 2025,
+    featured: true,
+    role: "Full Stack Developer",
+    duration: "Mar 2025 - Jul 2025",
+    challenge:
+      "Develop a comprehensive livestock monitoring system that can track multiple animals simultaneously with real-time data from various sensors. Integration of RFID readers for automated cow identification was critical.",
+    solution:
+      "Built a scalable IoT platform using Golang backend with MQTT protocol for sensor communication. Developed Flutter mobile app for farmers to monitor livestock health and receive alerts. Integrated RFID reader for efficient and automated cow identification.",
+    impact:
+      "Enabled farmers to monitor livestock health 24/7, reducing manual checking time by 70%. Early detection of health issues improved animal welfare and reduced veterinary costs.",
+    keyFeatures: [
+      "Real-time sensor data processing and monitoring",
+      "RFID-based automated cow identification system",
+      "Health status alerts and notifications",
+      "Environmental condition monitoring (temperature, humidity)",
+      "Activity tracking and behavior analysis",
+      "Historical data visualization and reporting",
+    ],
+    architecture:
+      "Golang backend with MQTT broker for IoT communication. Flutter mobile app with Firebase for real-time data synchronization. Sensor data processed and stored in time-series database for analytics.",
+    liveUrl: null,
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.pens.the_cows_reog",
     apkUrl: null,
     repoUrl: null,
   },
@@ -204,75 +310,6 @@ export const projectsData: Project[] = [
     playStoreUrl: null,
     apkUrl: null,
     repoUrl: "https://github.com/Asadell/AeroSigma_Tahap2_FindIT2026",
-  },
-  {
-    id: 103,
-    title: "Resummy App",
-    description: "Mobile app for CV building, ATS conversion, CV analysis, and AI-powered interview simulation with STAR-method feedback.",
-    tags: ["Flutter", "Gemini AI", "Firebase", "SQLite", "Clean Architecture"],
-    image: "/projects/resummy/cover.webp",
-    gallery: g("resummy", ["1", "2", "3", "4"]),
-    slug: "resummy-app",
-    category: "Mobile",
-    year: 2026,
-    featured: true,
-    award: "2nd Honorable Mention · Flutter Fusion 2026",
-    team: "Team of 3 (Team Lead)",
-    role: "Team Lead & Flutter Developer",
-    duration: "Jan 2026 - Feb 2026",
-    challenge: "Fresh graduates send CVs that fail ATS screening and rarely practice interviews. We needed a comprehensive, AI-driven mobile app for real-time CV analysis and mock interviews, while overcoming API quota limits and ensuring offline capability.",
-    solution: "Designed an offline-first Flutter application using SQLite and Firebase synchronization. Implemented a round-robin system across 51 Gemini API keys to handle high-throughput requests without bottlenecks.",
-    impact: "Won 2nd Honorable Mention at Flutter Fusion: Connect & Create 2026 (GDG Surabaya, judged by a Flutter GDE). Gives job seekers one tool for resume improvement and interview preparation that keeps working offline.",
-    keyFeatures: [
-      "CV builder and ATS-friendly CV converter",
-      "AI-powered CV analysis and translation",
-      "Interview simulation with STAR-method feedback",
-      "Offline-first architecture with automatic sync",
-      "Gemini API round-robin system for high throughput",
-      "Clean Architecture implementation",
-    ],
-    architecture: "Flutter frontend with Clean Architecture. Offline-first local SQLite database that syncs to Firebase Firestore when online. Custom API key rotation strategy for LLM access.",
-    liveUrl: null,
-    playStoreUrl: null,
-    apkUrl: null,
-    repoUrl: "https://github.com/Asadell/resummy_app",
-  },
-  {
-    id: 1,
-    title: "RiMa: Reading Manager App",
-    description:
-      "Smart reading assistant with AI-powered Q&A, auto quizzes, summaries, and semantic search over your PDFs using RAG and Gemini.",
-    tags: ["Flutter", "FastAPI", "Gemini API", "RAG", "pgvector"],
-    image: "/rima.webp",
-    gallery: g("rima", ["1", "2", "3", "4"]),
-    slug: "reading-manager-app",
-    category: "AI / ML",
-    year: 2025,
-    featured: true,
-    award: "Top 1 Back-End Architecture · PensFest 2025",
-    team: "Team Lead",
-    role: "Team Lead, Backend (AI/RAG) & Mobile Developer",
-    duration: "Mar 2025 - Nov 2025",
-    challenge:
-      "Students scatter PDFs across apps, forget where they stopped, and read passively. The app needed to understand context from large PDF documents and give accurate answers tied to the source.",
-    solution:
-      "Built a smart reading assistant in Flutter with one library, progress tracking, AI chat per book, and auto-generated quizzes. Designed the RAG backend (FastAPI + pgvector + Gemini) so answers stay grounded in the uploaded document.",
-    impact:
-      "Won Top 1 Back-End Architecture and Top 2 Mobile at PensFest 2025, and is published on Google Play.",
-    keyFeatures: [
-      "AI chat per book with answers grounded in the PDF (RAG)",
-      "Auto-generated quizzes from uploaded documents",
-      "Automatic document summarization using Gemini API",
-      "Book tracking and reading progress management",
-      "Smart annotations and highlighting system",
-      "Semantic search across document library",
-    ],
-    architecture:
-      "Flutter mobile app backed by a FastAPI RAG service: PDFs are chunked and embedded into PostgreSQL + pgvector, retrieved by similarity, and answered by Gemini. Firebase for user data and document storage.",
-    liveUrl: null,
-    playStoreUrl: "https://play.google.com/store/apps/details?id=com.bfour.rima_app",
-    apkUrl: null,
-    repoUrl: null,
   },
   {
     id: 113,
@@ -563,39 +600,6 @@ export const projectsData: Project[] = [
   },
 
   // ───────────────────────── Mobile ─────────────────────────
-  {
-    id: 2,
-    title: "D-Cows Livestock Monitoring",
-    description:
-      "IoT-based livestock monitoring system with RFID integration for real-time health tracking",
-    tags: ["Golang", "Flutter", "Firebase", "MQTT", "IoT"],
-    image: "/dcows.webp",
-    slug: "dcows-livestock-monitoring",
-    category: "Mobile",
-    year: 2025,
-    role: "Full Stack Developer",
-    duration: "Mar 2025 - Jul 2025",
-    challenge:
-      "Develop a comprehensive livestock monitoring system that can track multiple animals simultaneously with real-time data from various sensors. Integration of RFID readers for automated cow identification was critical.",
-    solution:
-      "Built a scalable IoT platform using Golang backend with MQTT protocol for sensor communication. Developed Flutter mobile app for farmers to monitor livestock health and receive alerts. Integrated RFID reader for efficient and automated cow identification.",
-    impact:
-      "Enabled farmers to monitor livestock health 24/7, reducing manual checking time by 70%. Early detection of health issues improved animal welfare and reduced veterinary costs.",
-    keyFeatures: [
-      "Real-time sensor data processing and monitoring",
-      "RFID-based automated cow identification system",
-      "Health status alerts and notifications",
-      "Environmental condition monitoring (temperature, humidity)",
-      "Activity tracking and behavior analysis",
-      "Historical data visualization and reporting",
-    ],
-    architecture:
-      "Golang backend with MQTT broker for IoT communication. Flutter mobile app with Firebase for real-time data synchronization. Sensor data processed and stored in time-series database for analytics.",
-    liveUrl: null,
-    playStoreUrl: null,
-    apkUrl: null,
-    repoUrl: null,
-  },
   {
     id: 123,
     title: "Routify: Daily Planner & Workout Tracker",
