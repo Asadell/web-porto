@@ -13,6 +13,7 @@ type Certification = {
   validUntil?: string;
   credentialId: string;
   verifyUrl?: string;
+  verifyLabel?: string;
   image: string;
   portrait?: boolean;
   skills: string[];
@@ -26,6 +27,8 @@ const certifications: Certification[] = [
     program: "AWS Back-End Academy",
     date: "Jan 8, 2025",
     credentialId: "AWS2024/L3-BE-037",
+    verifyUrl: "https://www.dicoding.com/certificates/4EXGVRYN9XRL",
+    verifyLabel: "View certificate",
     image: "/certifications/dicoding-backend-expert.webp",
     skills: ["Node.js", "Clean Architecture", "Automated Testing", "CI/CD", "Security"],
   },
@@ -139,7 +142,7 @@ export default function Certifications() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-sm text-accent inline-flex items-center gap-1 hover:underline w-fit">
-                      Verify credential <ExternalLink className="w-3.5 h-3.5" />
+                      {cert.verifyLabel ?? "Verify credential"} <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
                 </div>
