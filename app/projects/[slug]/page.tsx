@@ -82,8 +82,19 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
             </p>
             <h1 className="text-5xl sm:text-6xl font-bold">{project.title}</h1>
             <p className="text-xl text-muted-foreground">{project.description}</p>
-            {(project.award || project.team || project.playStoreUrl) && (
+            {(project.award || project.team || project.playStoreUrl || project.liveUrl) && (
               <div className="flex flex-wrap gap-3 pt-2">
+                {project.liveUrl && project.liveUrl !== "#" && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition"
+                  >
+                    <Globe className="w-4 h-4" />
+                    Visit website
+                  </a>
+                )}
                 {project.award && (
                   <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/20 text-sm font-medium">
                     <Trophy className="w-4 h-4" />
